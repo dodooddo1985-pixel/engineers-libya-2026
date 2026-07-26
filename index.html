@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مهندسين ليبيا</title>
+
+    <!-- الخطوط والأيقونات (متطلبات خارجية) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ---------- تجميع كل أنماط التصميم (CSS) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f0f6fb;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        .app {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(145deg, #0a3144, #155a7a);
+            color: white;
+            padding: 30px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 40, 70, 0.25);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: "🏗️";
+            position: absolute;
+            left: 10px;
+            bottom: -15px;
+            font-size: 100px;
+            opacity: 0.08;
+            transform: rotate(-10deg);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header h1 {
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header h1 i {
+            color: #ffd966;
+        }
+        .header .sub {
+            opacity: 0.9;
+            font-size: 15px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge-count {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* نموذج الإضافة */
+        .add-form {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
+            border: 1px solid #e2edf7;
+        }
+        .add-form h3 {
+            color: #0a3144;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .add-form h3 i {
+            color: #155a7a;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+        .add-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e405b;
+            margin-bottom: 4px;
+        }
+        .add-form input,
+        .add-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2edf7;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            background: #fafdff;
+        }
+        .add-form input:focus,
+        .add-form textarea:focus {
+            outline: none;
+            border-color: #155a7a;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(21, 90, 122, 0.1);
+        }
+        .add-form textarea {
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .phones-group {
+            grid-column: 1 / -1;
+        }
+        .phone-input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .phone-input-row input {
+            flex: 1;
+        }
+        .phone-input-row .remove-phone {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .phone-input-row .remove-phone:hover {
+            background: #fecaca;
+        }
+        .add-phone-btn {
+            background: transparent;
+            border: 2px dashed #8ba0b8;
+            color: #155a7a;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 5px;
+        }
+        .add-phone-btn:hover {
+            background: #eef4fa;
+            border-color: #155a7a;
+        }
+
+        .submit-btn {
+            background: #0f6b3a;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 10px;
+            grid-column: 1 / -1;
+        }
+        .submit-btn:hover {
+            background: #0a522b;
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(15, 107, 58, 0.3);
+        }
+        .submit-btn i {
+            margin-left: 10px;
+        }
+
+        /* البحث */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-wrapper i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7a9bb5;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 60px;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+            background: white;
+        }
+        #searchInput:focus {
+            outline: none;
+            border-color: #155a7a;
+            box-shadow: 0 8px 25px rgba(21, 90, 122, 0.10);
+        }
+        .result-stats {
+            font-weight: 600;
+            color: #2c5775;
+            margin-bottom: 15px;
+            padding-right: 5px;
+        }
+
+        /* البطاقات */
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card-item {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6eef6;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.2s;
+        }
+        .card-item:hover {
+            border-color: #b8d0e3;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+        .card-info {
+            flex: 2;
+            min-width: 180px;
+        }
+        .card-info .name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0a3144;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-info .name i {
+            color: #155a7a;
+        }
+        .card-info .workplace {
+            color: #1f5a7a;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 2px 0;
+            background: #eaf3fa;
+            padding: 0 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .card-info .location {
+            color: #5c7a94;
+            font-size: 14px;
+            margin: 2px 0;
+        }
+        .card-info .notes {
+            background: #f4f8fe;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #4a657f;
+            display: inline-block;
+            margin-top: 3px;
+        }
+        .card-phones {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 140px;
+        }
+        .card-phones a {
+            background: #ecf9f0;
+            color: #0f6b3a;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+        }
+        .card-phones a:hover {
+            background: #0f6b3a;
+            color: white;
+        }
+        .no-result {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            color: #7a94ab;
+        }
+        .no-result i {
+            font-size: 40px;
+            color: #cbdae6;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-grid .full-width {
+                grid-column: 1;
+            }
+            .card-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .card-phones {
+                align-items: stretch;
+            }
+            .card-phones a {
+                justify-content: center;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- الهيدر -->
+        <div class="header">
+            <div class="header-top">
+                <h1><i class="fas fa-users"></i> مهندسين ليبيا</h1>
+                <span class="badge-count" id="totalCounter"><i class="fas fa-user"></i> 0 مهندس</span>
+            </div>
+            <div class="sub">
+                <i class="fas fa-hard-hat"></i> موقع متخصص للمهندسين واماكن العمل وارقام الهاتف
+            </div>
+        </div>
+
+        <!-- نموذج الإضافة -->
+        <div class="add-form">
+            <h3><i class="fas fa-user-plus"></i> إضافة مهندس جديد</h3>
+            <form id="addForm" class="form-grid">
+                <!-- الاسم -->
+                <div class="full-width">
+                    <label>الاسم الكامل <span style="color:red;">*</span></label>
+                    <input type="text" id="inputName" placeholder="مثال: المهندس أحمد محمد" required />
+                </div>
+                <!-- مكان العمل -->
+                <div class="full-width">
+                    <label>مكان العمل (الشركة / المؤسسة) <span style="color:red;">*</span></label>
+                    <input type="text" id="inputWorkplace" placeholder="مثال: شركة البناء الحديث - طرابلس" required />
+                </div>
+                <!-- المدينة والدولة -->
+                <div>
+                    <label>المدينة</label>
+                    <input type="text" id="inputCity" placeholder="مثال: طرابلس" />
+                </div>
+                <div>
+                    <label>الدولة</label>
+                    <input type="text" id="inputCountry" placeholder="مثال: ليبيا" />
+                </div>
+                <!-- التخصص / ملاحظات -->
+                <div class="full-width">
+                    <label>التخصص أو ملاحظات إضافية</label>
+                    <textarea id="inputNotes" placeholder="مثال: هندسة مدنية - خبرة 10 سنوات"></textarea>
+                </div>
+
+                <!-- حقل الهواتف المتعددة -->
+                <div class="phones-group">
+                    <label>أرقام الهاتف <span style="color:red;">*</span></label>
+                    <div id="phonesContainer">
+                        <div class="phone-input-row">
+                            <input type="tel" class="phone-input" placeholder="+218 91 234 5678" required />
+                            <button type="button" class="remove-phone" style="visibility:hidden;">✕</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-phone-btn" id="addPhoneBtn"><i class="fas fa-plus-circle"></i> إضافة رقم آخر</button>
+                </div>
+
+                <button type="submit" class="submit-btn"><i class="fas fa-save"></i> حفظ المهندس</button>
+            </form>
+            <div id="formMessage" style="margin-top:12px; font-weight:600; color:#0f6b3a;"></div>
+        </div>
+
+        <!-- البحث -->
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم، مكان العمل، المدينة، أو التخصص..." />
+        </div>
+        <div class="result-stats" id="statsText">📇 عرض جميع المهندسين</div>
+
+        <!-- قائمة البطاقات -->
+        <div class="cards-grid" id="list"></div>
+
+        <div style="margin-top:30px; text-align:center; color:#7a9bb5; font-size:14px; border-top:1px solid #e2edf7; padding-top:20px;">
+            <i class="fas fa-database"></i> بيانات مهندسين ليبيا محدثة لحظياً
+        </div>
+    </div>
+
+    <!-- ربط ملف الجافا سكريبت الخارجي -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
