@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>مهندسين ليبيا</title>
 
-    <!-- الخطوط والأيقونات (متطلبات خارجية) -->
+    <!-- الخطوط والأيقونات -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
     <style>
-        /* ---------- تجميع كل أنماط التصميم (CSS) ---------- */
+        /* ========== الأنماط العامة ========== */
         * {
             margin: 0;
             padding: 0;
@@ -31,11 +31,175 @@
             width: 100%;
         }
 
-        /* الهيدر */
+        /* ========== شاشة تسجيل الدخول ========== */
+        #loginScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+        #loginScreen .login-box {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            max-width: 440px;
+            width: 100%;
+        }
+        #loginScreen .login-box .logo-icon {
+            font-size: 60px;
+            color: #155a7a;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        #loginScreen .login-box h2 {
+            color: #0a3144;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        #loginScreen .login-box .subtitle {
+            text-align: center;
+            color: #5c7a94;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .login-box .form-group {
+            margin-bottom: 15px;
+        }
+        .login-box label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e405b;
+            margin-bottom: 4px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2edf7;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            background: #fafdff;
+        }
+        .login-box input:focus {
+            outline: none;
+            border-color: #155a7a;
+        }
+
+        .btn-primary {
+            background: #155a7a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 5px;
+        }
+        .btn-primary:hover {
+            background: #0a3d54;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #e2edf7;
+            color: #155a7a;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover {
+            background: #cbdae6;
+        }
+
+        .btn-google {
+            background: #fff;
+            border: 2px solid #e2edf7;
+            color: #0a3144;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-google:hover {
+            background: #f4f8fe;
+            border-color: #155a7a;
+        }
+        .btn-google img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .btn-guest {
+            background: transparent;
+            border: 2px dashed #8ba0b8;
+            color: #4a657f;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 15px;
+        }
+        .btn-guest:hover {
+            background: #f4f8fe;
+            border-color: #155a7a;
+            color: #155a7a;
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 15px;
+            color: #4a657f;
+            font-size: 14px;
+        }
+        .toggle-auth span {
+            color: #155a7a;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .toggle-auth span:hover {
+            text-decoration: underline;
+        }
+
+        #loginMessage {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        /* ========== الهيدر (بعد الدخول) ========== */
         .header {
             background: linear-gradient(145deg, #0a3144, #155a7a);
             color: white;
-            padding: 30px 30px;
+            padding: 20px 25px;
             border-radius: 24px;
             box-shadow: 0 10px 30px rgba(0, 40, 70, 0.25);
             margin-bottom: 25px;
@@ -47,7 +211,7 @@
             position: absolute;
             left: 10px;
             bottom: -15px;
-            font-size: 100px;
+            font-size: 90px;
             opacity: 0.08;
             transform: rotate(-10deg);
         }
@@ -59,33 +223,68 @@
             gap: 10px;
         }
         .header h1 {
-            font-size: 30px;
+            font-size: 26px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
         .header h1 i {
             color: #ffd966;
         }
         .header .sub {
             opacity: 0.9;
-            font-size: 15px;
+            font-size: 14px;
             margin-top: 5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
         .badge-count {
             background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(4px);
-            padding: 6px 18px;
+            padding: 4px 16px;
             border-radius: 40px;
             font-size: 14px;
             font-weight: 600;
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 14px 4px 18px;
+            border-radius: 40px;
+        }
+        .user-info img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .user-info .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .user-info .user-role {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-right: 4px;
+        }
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
 
-        /* نموذج الإضافة */
+        /* ========== نموذج الإضافة ========== */
         .add-form {
             background: white;
             padding: 25px;
@@ -132,7 +331,6 @@
         .add-form textarea:focus {
             outline: none;
             border-color: #155a7a;
-            background: white;
             box-shadow: 0 0 0 4px rgba(21, 90, 122, 0.1);
         }
         .add-form textarea {
@@ -206,8 +404,12 @@
         .submit-btn i {
             margin-left: 10px;
         }
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
 
-        /* البحث */
+        /* ========== البحث ========== */
         .search-wrapper {
             position: relative;
             margin-bottom: 20px;
@@ -243,7 +445,7 @@
             padding-right: 5px;
         }
 
-        /* البطاقات */
+        /* ========== البطاقات ========== */
         .cards-grid {
             display: flex;
             flex-direction: column;
@@ -252,7 +454,7 @@
         .card-item {
             background: white;
             border-radius: 16px;
-            padding: 18px 22px;
+            padding: 16px 20px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
             border: 1px solid #e6eef6;
             display: flex;
@@ -260,6 +462,7 @@
             align-items: center;
             justify-content: space-between;
             transition: 0.2s;
+            position: relative;
         }
         .card-item:hover {
             border-color: #b8d0e3;
@@ -329,6 +532,51 @@
             background: #0f6b3a;
             color: white;
         }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-edit {
+            background: #eaf3fa;
+            color: #155a7a;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-edit:hover {
+            background: #155a7a;
+            color: white;
+        }
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-delete:hover {
+            background: #b91c1c;
+            color: white;
+        }
+
         .no-result {
             text-align: center;
             padding: 40px;
@@ -341,6 +589,74 @@
             color: #cbdae6;
         }
 
+        /* ========== مودال التعديل ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-box .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7a94ab;
+            background: none;
+            border: none;
+        }
+        .modal-box .close-modal:hover {
+            color: #b91c1c;
+        }
+        .modal-box h3 {
+            color: #0a3144;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .modal-box h3 i {
+            color: #155a7a;
+        }
+
+        /* ========== الفوتر ========== */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7a9bb5;
+            font-size: 15px;
+            border-top: 1px solid #e2edf7;
+            padding-top: 25px;
+        }
+        .footer .designer {
+            font-weight: 700;
+            color: #155a7a;
+            font-size: 16px;
+        }
+        .footer .designer i {
+            color: #ffd966;
+        }
+
+        /* ========== استجابة للشاشات الصغيرة ========== */
         @media (max-width: 700px) {
             .form-grid {
                 grid-template-columns: 1fr;
@@ -361,6 +677,26 @@
             .header h1 {
                 font-size: 22px;
             }
+            .user-info .user-name {
+                font-size: 12px;
+            }
+            .login-box {
+                padding: 25px 20px !important;
+            }
+            .modal-box {
+                padding: 20px;
+            }
+        }
+
+        /* ========== إخفاء/إظهار ========== */
+        #mainContent {
+            display: none;
+        }
+        #loginScreen {
+            display: flex;
+        }
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
@@ -368,79 +704,191 @@
 
     <div class="app">
 
-        <!-- الهيدر -->
-        <div class="header">
-            <div class="header-top">
-                <h1><i class="fas fa-users"></i> مهندسين ليبيا</h1>
-                <span class="badge-count" id="totalCounter"><i class="fas fa-user"></i> 0 مهندس</span>
-            </div>
-            <div class="sub">
-                <i class="fas fa-hard-hat"></i> موقع متخصص للمهندسين واماكن العمل وارقام الهاتف
+        <!-- ========================================= -->
+        <!-- شاشة تسجيل الدخول -->
+        <!-- ========================================= -->
+        <div id="loginScreen">
+            <div class="login-box">
+                <div class="logo-icon"><i class="fas fa-users"></i></div>
+                <h2>مهندسين ليبيا</h2>
+                <p class="subtitle">سجل الدخول لإضافة أو تعديل المهندسين</p>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" placeholder="example@email.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                </form>
+
+                <div class="toggle-auth">
+                    ليس لديك حساب؟ <span id="showRegister">إنشاء حساب جديد</span>
+                </div>
+
+                <button id="googleLoginBtn" class="btn-google">
+                    <svg width="24" height="24" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 24.4c0-1.1-.1-2.2-.3-3.3H24v6.2h11.6c-.5 2.6-2 4.8-4.3 6.3v5.2h6.9c4-3.7 6.4-9.2 6.4-14.4z"/><path fill="#34A853" d="M24 44c5.8 0 10.7-1.9 14.3-5.2l-6.9-5.2c-1.9 1.3-4.3 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9h-7v5.2C8.6 39.7 15.8 44 24 44z"/><path fill="#4CAF50" d="M11.8 26.7c-.4-1.3-.6-2.7-.6-4.2s.2-2.9.6-4.2v-5.2h-7C3 16.3 1.5 20.3 1.5 24.5s1.5 8.2 4.3 11.4l6.9-5.2h-.9z"/><path fill="#FBBC05" d="M24 11.2c3.2 0 6.1 1.1 8.4 3.2l6.3-6.3C34.7 4.4 29.8 2.5 24 2.5 15.8 2.5 8.6 6.3 4.9 13.3l6.9 5.2c1.7-5.2 6.5-9 12.2-9z"/></svg>
+                    تسجيل الدخول بـ Google
+                </button>
+
+                <button id="guestLoginBtn" class="btn-guest"><i class="fas fa-eye"></i> دخول كزائر (مشاهدة فقط)</button>
+
+                <div id="loginMessage"></div>
+
+                <!-- نموذج إنشاء حساب (مخفي) -->
+                <form id="registerForm" style="display:none; margin-top:20px; border-top:1px solid #e2edf7; padding-top:20px;">
+                    <h4 style="color:#0a3144; margin-bottom:10px;"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</h4>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" placeholder="example@email.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور (6 أحرف على الأقل)</label>
+                        <input type="password" id="registerPassword" placeholder="••••••••" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn-primary" style="background:#0f6b3a;"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                    <div class="toggle-auth" style="margin-top:10px;">
+                        لديك حساب؟ <span id="showLogin">تسجيل الدخول</span>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <!-- نموذج الإضافة -->
-        <div class="add-form">
-            <h3><i class="fas fa-user-plus"></i> إضافة مهندس جديد</h3>
-            <form id="addForm" class="form-grid">
-                <!-- الاسم -->
+        <!-- ========================================= -->
+        <!-- المحتوى الرئيسي (بعد الدخول) -->
+        <!-- ========================================= -->
+        <div id="mainContent">
+
+            <!-- الهيدر -->
+            <div class="header">
+                <div class="header-top">
+                    <h1><i class="fas fa-users"></i> مهندسين ليبيا</h1>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <span class="badge-count" id="totalCounter"><i class="fas fa-user"></i> 0 مهندس</span>
+                        <div class="user-info" id="userInfo">
+                            <img id="userAvatar" src="" alt="صورة المستخدم" />
+                            <span class="user-name" id="userName">زائر</span>
+                            <span class="user-role" id="userRole">(مشاهدة)</span>
+                            <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sub"><i class="fas fa-hard-hat"></i> موقع متخصص للمهندسين واماكن العمل وارقام الهاتف</div>
+            </div>
+
+            <!-- نموذج الإضافة (يظهر فقط للمستخدمين المسجلين) -->
+            <div class="add-form" id="addFormContainer">
+                <h3><i class="fas fa-user-plus"></i> إضافة مهندس جديد</h3>
+                <form id="addForm" class="form-grid">
+                    <div class="full-width">
+                        <label>الاسم الكامل <span style="color:red;">*</span></label>
+                        <input type="text" id="inputName" placeholder="مثال: المهندس أحمد محمد" required />
+                    </div>
+                    <div class="full-width">
+                        <label>مكان العمل (الشركة / المؤسسة) <span style="color:red;">*</span></label>
+                        <input type="text" id="inputWorkplace" placeholder="مثال: شركة البناء الحديث - طرابلس" required />
+                    </div>
+                    <div>
+                        <label>المدينة</label>
+                        <input type="text" id="inputCity" placeholder="مثال: طرابلس" />
+                    </div>
+                    <div>
+                        <label>الدولة</label>
+                        <input type="text" id="inputCountry" placeholder="مثال: ليبيا" />
+                    </div>
+                    <div class="full-width">
+                        <label>التخصص أو ملاحظات إضافية</label>
+                        <textarea id="inputNotes" placeholder="مثال: هندسة مدنية - خبرة 10 سنوات"></textarea>
+                    </div>
+
+                    <div class="phones-group">
+                        <label>أرقام الهاتف <span style="color:red;">*</span></label>
+                        <div id="phonesContainer">
+                            <div class="phone-input-row">
+                                <input type="tel" class="phone-input" placeholder="+218 91 234 5678" required />
+                                <button type="button" class="remove-phone" style="visibility:hidden;">✕</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-phone-btn" id="addPhoneBtn"><i class="fas fa-plus-circle"></i> إضافة رقم آخر</button>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-save"></i> حفظ المهندس</button>
+                </form>
+                <div id="formMessage" style="margin-top:12px; font-weight:600; color:#0f6b3a;"></div>
+            </div>
+
+            <!-- البحث -->
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="ابحث بالاسم، مكان العمل، المدينة، أو التخصص..." />
+            </div>
+            <div class="result-stats" id="statsText">📇 عرض جميع المهندسين</div>
+
+            <!-- قائمة البطاقات -->
+            <div class="cards-grid" id="list"></div>
+
+            <!-- ========== الفوتر ========== -->
+            <div class="footer">
+                <i class="fas fa-lightbulb" style="color:#ffd966;"></i>
+                فكرة وتصميم
+                <span class="designer"><i class="fas fa-user-cog"></i> المهندس سيفاو</span>
+                <br />
+                <span style="font-size:13px; opacity:0.7;">جميع الحقوق محفوظة © 2026</span>
+            </div>
+
+        </div><!-- نهاية mainContent -->
+
+    </div><!-- نهاية app -->
+
+    <!-- ========== مودال التعديل ========== -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3><i class="fas fa-edit"></i> تعديل بيانات المهندس</h3>
+            <form id="editForm" class="form-grid">
                 <div class="full-width">
                     <label>الاسم الكامل <span style="color:red;">*</span></label>
-                    <input type="text" id="inputName" placeholder="مثال: المهندس أحمد محمد" required />
+                    <input type="text" id="editName" required />
                 </div>
-                <!-- مكان العمل -->
                 <div class="full-width">
-                    <label>مكان العمل (الشركة / المؤسسة) <span style="color:red;">*</span></label>
-                    <input type="text" id="inputWorkplace" placeholder="مثال: شركة البناء الحديث - طرابلس" required />
+                    <label>مكان العمل <span style="color:red;">*</span></label>
+                    <input type="text" id="editWorkplace" required />
                 </div>
-                <!-- المدينة والدولة -->
                 <div>
                     <label>المدينة</label>
-                    <input type="text" id="inputCity" placeholder="مثال: طرابلس" />
+                    <input type="text" id="editCity" />
                 </div>
                 <div>
                     <label>الدولة</label>
-                    <input type="text" id="inputCountry" placeholder="مثال: ليبيا" />
+                    <input type="text" id="editCountry" />
                 </div>
-                <!-- التخصص / ملاحظات -->
                 <div class="full-width">
-                    <label>التخصص أو ملاحظات إضافية</label>
-                    <textarea id="inputNotes" placeholder="مثال: هندسة مدنية - خبرة 10 سنوات"></textarea>
+                    <label>التخصص أو ملاحظات</label>
+                    <textarea id="editNotes"></textarea>
                 </div>
-
-                <!-- حقل الهواتف المتعددة -->
                 <div class="phones-group">
                     <label>أرقام الهاتف <span style="color:red;">*</span></label>
-                    <div id="phonesContainer">
+                    <div id="editPhonesContainer">
                         <div class="phone-input-row">
-                            <input type="tel" class="phone-input" placeholder="+218 91 234 5678" required />
+                            <input type="tel" class="edit-phone-input" placeholder="+218 91 234 5678" required />
                             <button type="button" class="remove-phone" style="visibility:hidden;">✕</button>
                         </div>
                     </div>
-                    <button type="button" class="add-phone-btn" id="addPhoneBtn"><i class="fas fa-plus-circle"></i> إضافة رقم آخر</button>
+                    <button type="button" class="add-phone-btn" id="editAddPhoneBtn"><i class="fas fa-plus-circle"></i> إضافة رقم آخر</button>
                 </div>
-
-                <button type="submit" class="submit-btn"><i class="fas fa-save"></i> حفظ المهندس</button>
+                <button type="submit" class="submit-btn" style="background:#155a7a;"><i class="fas fa-save"></i> تحديث البيانات</button>
+                <div id="editMessage" style="margin-top:10px; font-weight:600;"></div>
             </form>
-            <div id="formMessage" style="margin-top:12px; font-weight:600; color:#0f6b3a;"></div>
-        </div>
-
-        <!-- البحث -->
-        <div class="search-wrapper">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="ابحث بالاسم، مكان العمل، المدينة، أو التخصص..." />
-        </div>
-        <div class="result-stats" id="statsText">📇 عرض جميع المهندسين</div>
-
-        <!-- قائمة البطاقات -->
-        <div class="cards-grid" id="list"></div>
-
-        <div style="margin-top:30px; text-align:center; color:#7a9bb5; font-size:14px; border-top:1px solid #e2edf7; padding-top:20px;">
-            <i class="fas fa-database"></i> بيانات مهندسين ليبيا محدثة لحظياً
         </div>
     </div>
 
-    <!-- ربط ملف الجافا سكريبت الخارجي -->
+    <!-- ========================================= -->
+    <!-- ربط ملف الجافا سكريبت -->
+    <!-- ========================================= -->
     <script type="module" src="script.js"></script>
 
 </body>
